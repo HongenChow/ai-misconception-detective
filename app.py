@@ -70,7 +70,7 @@ def call(fn,*args):
             if c: c.close()
     except Exception as error:
         ss.failure=True
-        st.error((public_message(error) if active else "本次作答未能處理。")+" 已保留輸入和進度。")
+        st.error((public_message(error) if active else "本次作答未能處理。")+" 已保留輸入和進度，再按一次原按鈕即可重試。")
         return
     ss.pop('failure',None)
     st.rerun()
@@ -115,7 +115,7 @@ if idx<2:
         with st.form("response-"+key):
             answer=st.text_input("你的答案",value=log[-1]["answer"] if log else "",placeholder="請只填數字或兩個字元",max_chars=12,key="answer"+key)
             reason=st.text_area("說說你的理由",value=log[-1]["reason"] if log else "",placeholder="你認為哪一份狀態會改變？不確定時也可以先只填答案。",height=90,max_chars=500,key="reason"+key)
-            send=st.form_submit_button("重試本輪" if ss.get('failure') else "送出修正" if log else "送出作答",type="primary")
+            send=st.form_submit_button("送出修正" if log else "送出作答",type="primary")
         if send:
             if not answer.strip():
                 st.warning("請先填寫你的答案。")
